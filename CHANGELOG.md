@@ -11,6 +11,8 @@
 
 ### Fixed
 
+- `cli/aux/config`: Set proper log level
+
 
 ## [0.14.0] - (2026-08-11)
 

@@ -365,20 +365,19 @@ static int parseconf(tec_cfg_t *tec_config, const char *fname)
     config_t cfg;
 
     config_init(&cfg);
-    // jq: parse error: Invalid numeric literal at line 3, column 0
     if (!config_read_file(&cfg, fname)) {
         return TEC_LOG_E("%s:%d - %s", config_error_file(&cfg),
                          config_error_line(&cfg), config_error_text(&cfg));
     }
 
     if (tec_config_get_base(&cfg, tec_config))
-        TEC_LOG_D("tec_config_get_base: FAILED\n");
+        TEC_LOG_E("tec_config_get_base: FAILED\n");
     else if (tec_config_get_options(&cfg, tec_config))
-        TEC_LOG_D("tec_config_get_options: FAILED\n");
+        TEC_LOG_E("tec_config_get_options: FAILED\n");
     else if (tec_config_get_hooks(&cfg, tec_config))
-        TEC_LOG_D("tec_config_get_hooks: FAILED\n");
+        TEC_LOG_E("tec_config_get_hooks: FAILED\n");
     else if (tec_config_get_aliases(&cfg, tec_config))
-        TEC_LOG_D("tec_config_get_aliases: FAILED\n");
+        TEC_LOG_E("tec_config_get_aliases: FAILED\n");
 
     config_destroy(&cfg);
     return 0;
